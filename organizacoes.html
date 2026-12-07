@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Organizações v0.5</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Organizações v0.6</title><style>
     * { box-sizing: border-box; }
 
     :root {
@@ -768,7 +768,7 @@
 .status-tag.ativo { background: #dcfce7; color: #166534; }
 .status-tag.inativo { background: #fee2e2; color: #991b1b; }
 .contato-com-atalho{display:flex;align-items:center;gap:6px;min-width:0}.contato-com-atalho input{flex:1;min-width:0}.contato-com-atalho a{flex:none}.btn-email{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#2563eb;color:white}.btn-email svg{width:18px;height:18px}.contato-com-atalho a[aria-disabled=true]{opacity:.4;pointer-events:none}
-</style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Organizações v0.5</div></aside><main class="content"><div class="header"><h1>Organizações</h1><p>Cadastro administrativo v0.5 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div>
+</style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Organizações v0.6</div></aside><main class="content"><div class="header"><h1>Organizações</h1><p>Cadastro administrativo v0.6 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div>
 <section class="panel"><h2>Consultar organizações</h2><div class="grid"><label class="field">Nome para pesquisa<input id="filtro" placeholder="NOME DA ORGANIZAÇÃO"/></label></div><div class="actions"><button class="btn-primary" id="filtrar">Filtrar</button><button class="btn-secondary" id="limpar">Limpar</button></div><p class="muted" id="resultado">Nenhuma consulta realizada.</p><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Organização</th><th>Denominação</th><th>Cidade</th><th>Estado</th><th>Situação</th></tr></thead><tbody id="linhas"></tbody></table></div></section>
 <section class="card"><h2>Cadastro</h2><div class="acoes-topo"><button class="btn-primary" id="novo" type="button">Incluir</button><button class="btn-primary" id="editar" type="button" disabled>Editar</button><button class="btn-secondary" id="cancelar" type="button" disabled>Cancelar</button><button class="btn-success" id="salvar" type="button" disabled>Salvar</button><button class="btn-secondary" id="limparSelecao" type="button" disabled>Limpar seleção</button></div></section><section class="panel" hidden="" id="editor"><h2 id="titulo">Nova organização</h2><form id="form" novalidate><h3>Identificação institucional</h3><div class="grid" id="institucional"></div><h3>Contato</h3><div class="grid" id="contato"></div><h3>Endereço e localização</h3><div class="grid" id="endereco"></div><div class="actions"><button class="btn-secondary" id="geocodificar" type="button">Obter geolocalização</button></div><p class="muted">Confira o endereço e as coordenadas antes de salvar. A geolocalização depende de serviço externo.</p><h3>Identidade e redes sociais</h3><div class="grid" id="redes"></div><h3>Situação e responsáveis institucionais</h3><div class="grid"><label>Situação<select id="ativo"><option value="true">ATIVO</option><option value="false">INATIVO</option></select></label><label>Pastor Presidente<select id="responsavel_id"><option value="">Sem vínculo</option></select></label></div><p id="historico" class="muted"></p><h3>Logotipo</h3><input id="logoArquivo" type="file" accept="image/png,image/jpeg,image/webp"><img id="logoPreview" alt="Prévia do logotipo" style="max-width:160px;max-height:100px" hidden></form></section><p id="message" role="status"></p></main></div><div aria-labelledby="retornoTitulo" aria-modal="true" class="popup-overlay" id="retorno" role="dialog"><div class="popup-card info" id="retornoCard"><div class="popup-cabecalho"><h3 id="retornoTitulo">Informação</h3></div><div class="popup-corpo"><p id="retornoTexto"></p><div class="popup-acoes"><button class="btn-primary" id="retornoOk" type="button">OK</button></div></div></div></div><dialog aria-labelledby="tituloAviso" aria-modal="true" id="avisoSessao"><div class="conteudo"><h2 id="tituloAviso">Sua sessão está prestes a terminar</h2><p>Por segurança, o acesso será encerrado após 15 minutos sem atividade.</p><p>Tempo restante: <span class="tempo" id="tempoRestante">05:00</span></p><div class="actions"><button class="btn-primary" id="continuarTrabalhando" type="button">Continuar trabalhando</button><button class="btn-secondary" id="encerrarAgora" type="button">Sair agora</button></div><p class="error" id="erroSessao" role="alert"></p></div></dialog>
 <script>
@@ -878,7 +878,8 @@ function limpar(){ $('filtro').value='';$('linhas').replaceChildren();$('resulta
 function preencher(o={}){for(const campos of Object.values(grupos))for(const [id] of campos){$(id).value=id==='links_adicionais'?(Array.isArray(o[id])?o[id].join('\n'):''):(o[id]??'');}}
 function abrir(o){editando=o?.id??null;preencher(o);atualizarContatos();$('titulo').textContent=editando?'Editar organização #'+editando:'Nova organização';$('editor').hidden=false;carregarInstitucional(o||{});$('editor').scrollIntoView({behavior:'smooth'});mensagem('');}
 
-$('filtrar').onclick=async()=>{
+$('filtrar').onclick=async(opcoes={})=>{
+  const silencioso=opcoes.silencioso===true;
   try{
     $('filtrar').disabled=true;mensagem('');
     const d=await requisicao('/admin/organizacoes?nome='+encodeURIComponent($('filtro').value));
@@ -899,9 +900,9 @@ $('filtrar').onclick=async()=>{
       tr.onclick=()=>selecionar(o,tr);
       $('linhas').append(tr);
     }
-    if(!d.total)mensagem('Nenhum registro encontrado.');
+    if(!d.total&&!silencioso)mensagem('Nenhum registro encontrado.');
     $('resultado').textContent=d.total?d.total+' registro(s). Selecione um registro para consultar.':'Nenhum registro encontrado.';
-  }catch(e){mensagem(e.message,true)}finally{$('filtrar').disabled=false}
+  }catch(e){if(silencioso)throw e;mensagem(e.message,true)}finally{$('filtrar').disabled=gravando}
 };
 
 $('limpar').onclick=limpar;
@@ -1061,7 +1062,7 @@ for(const id of ['whatsapp','email']){
 }
 atualizarContatos();
 
-let selecionado=null, modoCadastro='consulta', geracaoCep=0, cepPendente=false;
+let selecionado=null, modoCadastro='consulta', geracaoCep=0, cepPendente=false, gravando=false;
 const camposMaiusculos=['nome','denominacao_unidade','razao_social','rua','numero','complemento','bairro','cidade','estado'];
 function maiusculas(){for(const id of camposMaiusculos)if($(id))$(id).value=$(id).value.toUpperCase();}
 
@@ -1071,12 +1072,12 @@ function atualizarCadastro(){
     if(el.id==='responsavel_id'){if(!livre)el.disabled=true;continue;}
     el.disabled=!livre;
   }
-  $('novo').disabled=livre;
-  $('editar').disabled=livre||!selecionado;
-  $('cancelar').disabled=!livre;
-  $('salvar').disabled=!livre||cepPendente;
-  $('limparSelecao').disabled=livre||!selecionado;
-  for(const id of ['filtrar','limpar','carregar','org','filtro'])if($(id))$(id).disabled=livre;
+  $('novo').disabled=livre||gravando;
+  $('editar').disabled=livre||!selecionado||gravando;
+  $('cancelar').disabled=!livre||gravando;
+  $('salvar').disabled=!livre||cepPendente||gravando;
+  $('limparSelecao').disabled=livre||!selecionado||gravando;
+  for(const id of ['filtrar','limpar','carregar','org','filtro'])if($(id))$(id).disabled=livre||gravando;
 }
 
 function selecionar(o,tr){
@@ -1115,13 +1116,13 @@ $('limparSelecao').onclick=limparSelecao;
 
 for(const id of ['filtrar','limpar','carregar'])if($(id)){
   const anterior=$(id).onclick;
-  $(id).onclick=async()=>{limparSelecao();if(anterior)await anterior();atualizarCadastro();};
+  $(id).onclick=async(opcoes)=>{limparSelecao();if(anterior)await anterior(opcoes);atualizarCadastro();};
 }
 
 if($('org'))$('org').addEventListener('change',()=>{limparSelecao();$('linhas').replaceChildren();$('status').textContent='Nenhuma consulta realizada.';});
 
 $('salvar').onclick = async () => {
-  if (modoCadastro === 'consulta' || cepPendente) return;
+  if (modoCadastro === 'consulta' || cepPendente || gravando) return;
   maiusculas();
   if (!validarFormulario()) return;
 
@@ -1134,7 +1135,9 @@ $('salvar').onclick = async () => {
   if (!$('responsavel_id').disabled) obj.responsavel_id = $('responsavel_id').value;
   
   try {
+    gravando = true;
     $('salvar').disabled = true;
+    $('cancelar').disabled = true;
     const res = await requisicao('/admin/organizacoes' + (editando ? '/' + editando : ''), {
       method: editando ? 'PUT' : 'POST',
       body: JSON.stringify(obj)
@@ -1144,22 +1147,22 @@ $('salvar').onclick = async () => {
     modoCadastro = 'consulta';
     editando = null;
 
-    // Atualiza a tabela no topo
-    await $('filtrar').onclick();
-
-    // Localiza e seleciona a linha salva para manter aberta em modo de leitura
-    const regSalvo = Array.from($('linhas').rows).find(r => r.dataset.id == idSalvo);
-    if (regSalvo) {
-      regSalvo.click();
-    } else {
-      $('editor').hidden = true;
+    mensagem('Cadastro salvo com sucesso.');
+    // A confirmação não depende da consulta posterior.
+    try {
+      await $('filtrar').onclick({silencioso:true});
+      const regSalvo = Array.from($('linhas').rows).find(r => r.dataset.id == idSalvo);
+      if (regSalvo) regSalvo.click();
+      else limparSelecao();
+    } catch (consultaErro) {
       limparSelecao();
+      $('resultado').textContent='Cadastro salvo. Não foi possível atualizar a lista. Clique em Filtrar.';
     }
 
-    mensagem('Cadastro salvo. Clique em Filtrar para atualizar a lista.');
   } catch (err) {
     mensagem(err.message, true);
   } finally {
+    gravando = false;
     atualizarCadastro();
   }
 };
