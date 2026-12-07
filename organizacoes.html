@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Organizações v0.4</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Organizações v0.5</title><style>
     * { box-sizing: border-box; }
 
     :root {
@@ -767,7 +767,8 @@
 }
 .status-tag.ativo { background: #dcfce7; color: #166534; }
 .status-tag.inativo { background: #fee2e2; color: #991b1b; }
-</style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Organizações v0.4</div></aside><main class="content"><div class="header"><h1>Organizações</h1><p>Cadastro administrativo v0.4 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div>
+.contato-com-atalho{display:flex;align-items:center;gap:6px;min-width:0}.contato-com-atalho input{flex:1;min-width:0}.contato-com-atalho a{flex:none}.btn-email{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#2563eb;color:white}.btn-email svg{width:18px;height:18px}.contato-com-atalho a[aria-disabled=true]{opacity:.4;pointer-events:none}
+</style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Organizações v0.5</div></aside><main class="content"><div class="header"><h1>Organizações</h1><p>Cadastro administrativo v0.5 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div>
 <section class="panel"><h2>Consultar organizações</h2><div class="grid"><label class="field">Nome para pesquisa<input id="filtro" placeholder="NOME DA ORGANIZAÇÃO"/></label></div><div class="actions"><button class="btn-primary" id="filtrar">Filtrar</button><button class="btn-secondary" id="limpar">Limpar</button></div><p class="muted" id="resultado">Nenhuma consulta realizada.</p><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Organização</th><th>Denominação</th><th>Cidade</th><th>Estado</th><th>Situação</th></tr></thead><tbody id="linhas"></tbody></table></div></section>
 <section class="card"><h2>Cadastro</h2><div class="acoes-topo"><button class="btn-primary" id="novo" type="button">Incluir</button><button class="btn-primary" id="editar" type="button" disabled>Editar</button><button class="btn-secondary" id="cancelar" type="button" disabled>Cancelar</button><button class="btn-success" id="salvar" type="button" disabled>Salvar</button><button class="btn-secondary" id="limparSelecao" type="button" disabled>Limpar seleção</button></div></section><section class="panel" hidden="" id="editor"><h2 id="titulo">Nova organização</h2><form id="form" novalidate><h3>Identificação institucional</h3><div class="grid" id="institucional"></div><h3>Contato</h3><div class="grid" id="contato"></div><h3>Endereço e localização</h3><div class="grid" id="endereco"></div><div class="actions"><button class="btn-secondary" id="geocodificar" type="button">Obter geolocalização</button></div><p class="muted">Confira o endereço e as coordenadas antes de salvar. A geolocalização depende de serviço externo.</p><h3>Identidade e redes sociais</h3><div class="grid" id="redes"></div><h3>Situação e responsáveis institucionais</h3><div class="grid"><label>Situação<select id="ativo"><option value="true">ATIVO</option><option value="false">INATIVO</option></select></label><label>Pastor Presidente<select id="responsavel_id"><option value="">Sem vínculo</option></select></label></div><p id="historico" class="muted"></p><h3>Logotipo</h3><input id="logoArquivo" type="file" accept="image/png,image/jpeg,image/webp"><img id="logoPreview" alt="Prévia do logotipo" style="max-width:160px;max-height:100px" hidden></form></section><p id="message" role="status"></p></main></div><div aria-labelledby="retornoTitulo" aria-modal="true" class="popup-overlay" id="retorno" role="dialog"><div class="popup-card info" id="retornoCard"><div class="popup-cabecalho"><h3 id="retornoTitulo">Informação</h3></div><div class="popup-corpo"><p id="retornoTexto"></p><div class="popup-acoes"><button class="btn-primary" id="retornoOk" type="button">OK</button></div></div></div></div><dialog aria-labelledby="tituloAviso" aria-modal="true" id="avisoSessao"><div class="conteudo"><h2 id="tituloAviso">Sua sessão está prestes a terminar</h2><p>Por segurança, o acesso será encerrado após 15 minutos sem atividade.</p><p>Tempo restante: <span class="tempo" id="tempoRestante">05:00</span></p><div class="actions"><button class="btn-primary" id="continuarTrabalhando" type="button">Continuar trabalhando</button><button class="btn-secondary" id="encerrarAgora" type="button">Sair agora</button></div><p class="error" id="erroSessao" role="alert"></p></div></dialog>
 <script>
@@ -875,7 +876,7 @@ async function requisicao(rota,opcoes={}){
 
 function limpar(){ $('filtro').value='';$('linhas').replaceChildren();$('resultado').textContent='Nenhuma consulta realizada.';$('editor').hidden=true;editando=null;mensagem('');}
 function preencher(o={}){for(const campos of Object.values(grupos))for(const [id] of campos){$(id).value=id==='links_adicionais'?(Array.isArray(o[id])?o[id].join('\n'):''):(o[id]??'');}}
-function abrir(o){editando=o?.id??null;preencher(o);$('titulo').textContent=editando?'Editar organização #'+editando:'Nova organização';$('editor').hidden=false;carregarInstitucional(o||{});$('editor').scrollIntoView({behavior:'smooth'});mensagem('');}
+function abrir(o){editando=o?.id??null;preencher(o);atualizarContatos();$('titulo').textContent=editando?'Editar organização #'+editando:'Nova organização';$('editor').hidden=false;carregarInstitucional(o||{});$('editor').scrollIntoView({behavior:'smooth'});mensagem('');}
 
 $('filtrar').onclick=async()=>{
   try{
@@ -915,6 +916,15 @@ $('geocodificar').onclick=async()=>{
   }catch(e){mensagem(e.message,true)}
 };
 
+function telefoneInstitucionalValido(v){
+  const texto=String(v??'').trim();
+  if(!/^[\d() .-]+$/.test(texto))return false;
+  const n=texto.replace(/\D/g,'');
+  return /^[1-9][1-9](?:[2-5]\d{7}|9\d{8})$/.test(n);
+}
+function emailInstitucionalValido(v){return /^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(String(v??'').trim());}
+function formatarTelefoneInstitucional(v){const n=String(v).replace(/\D/g,'');return n.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2');}
+function cnpjValido(v){if(!v)return true;const n=v.replace(/\D/g,'');if(n.length!==14||/^(\d)\1+$/.test(n))return false;for(const k of [12,13]){let soma=0;for(let i=0;i<k;i++)soma+=Number(n[i])*(2+(k-1-i)%8);if(Number(n[k])!==(soma%11<2?0:11-soma%11))return false;}return true;}
 function validarFormulario(){
   const obrigatorios = [
     ['nome', 'Nome da organização (Fantasia)'],
@@ -941,26 +951,27 @@ function validarFormulario(){
   }
 
   const telDigits = $('telefone').value.replace(/\D/g, '');
-  if (telDigits.length < 10 || telDigits.length > 11) {
+  if (!telefoneInstitucionalValido($('telefone').value)) {
     mensagem('O Telefone deve conter 10 dígitos (DDD + Fixo) ou 11 dígitos (DDD + Celular).', true);
     $('telefone').focus();
     return false;
   }
 
   const whatsDigits = $('whatsapp').value.replace(/\D/g, '');
-  if (whatsDigits.length > 0 && (whatsDigits.length < 10 || whatsDigits.length > 11)) {
+  if ($('whatsapp').value.trim() && !telefoneInstitucionalValido($('whatsapp').value)) {
     mensagem('O WhatsApp deve conter 10 ou 11 dígitos.', true);
     $('whatsapp').focus();
     return false;
   }
 
   const email = $('email').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  if(!emailInstitucionalValido(email)){
     mensagem('Informe um endereço de E-mail válido.', true);
     $('email').focus();
     return false;
   }
 
+  if(!cnpjValido($('cnpj').value.trim())){mensagem('CNPJ inválido. Confira os dígitos informados.',true);$('cnpj').focus();return false;}
   return true;
 }
 
@@ -1020,8 +1031,8 @@ $('logoArquivo').onchange=()=>{
   const r=new FileReader();r.onload=()=>{$('logotipo_url').value=r.result;previewLogo();};r.readAsDataURL(f);
 };
 
-for(const [id,max,fmt] of [['cep',8,v=>v.replace(/^(\d{5})(\d)/,'$1-$2')],['cnpj',14,v=>v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,4})$/,'$1/$2').replace(/(\d{4})(\d{2})$/,'$1-$2')],...['telefone','whatsapp'].map(id=>[id,11,v=>v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')])]){
-  const el=$(id);if(el){el.inputMode='numeric';el.addEventListener('input',()=>el.value=fmt(el.value.replace(/\D/g,'').slice(0,max)));}
+for(const [id,max,fmt] of [['cep',8,v=>v.replace(/^(\d{5})(\d)/,'$1-$2')],['cnpj',14,v=>v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,4})$/,'$1/$2').replace(/(\d{4})(\d{2})$/,'$1-$2')],...['telefone','whatsapp'].map(id=>[id,Infinity,v=>formatarTelefoneInstitucional(v)])]){
+  const el=$(id);if(el){el.inputMode='numeric';el.addEventListener('input',()=>el.value=(['telefone','whatsapp'].includes(id)&&/[^\d() .-]/.test(el.value))?el.value:fmt(el.value.replace(/\D/g,'').slice(0,max)));}
 }
 
 for(const id of ['nome','razao_social','rua','email','logotipo_url','links_adicionais'])if($(id))$(id).parentElement.style.gridColumn='span 2';
@@ -1029,6 +1040,27 @@ for(const id of ['cep','numero','estado','latitude','longitude','cnpj','telefone
 </script>
 
 <script>
+
+function atualizarContatos(){
+ for(const id of ['whatsapp','email']){
+  const a=$('atalho_'+id);if(!a)continue;
+  const v=$(id).value.trim();const ok=id==='whatsapp'?telefoneInstitucionalValido(v):emailInstitucionalValido(v);
+  if(ok){a.href=id==='whatsapp'?'https://wa.me/55'+v.replace(/\D/g,''):'mailto:'+encodeURIComponent(v).replace(/%40/g,'@');a.removeAttribute('aria-disabled');a.tabIndex=0;}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
+ }
+}
+for(const id of ['whatsapp','email']){
+ const el=$(id),wrap=document.createElement('span'),a=document.createElement('a');
+ wrap.className='contato-com-atalho';el.parentNode.insertBefore(wrap,el);wrap.append(el,a);
+ a.id='atalho_'+id;a.className=id==='whatsapp'?'btn-whatsapp':'btn-email';a.title=a.ariaLabel=id==='whatsapp'?'Abrir WhatsApp':'Abrir e-mail';
+ if(id==='whatsapp'){a.target='_blank';a.rel='noopener noreferrer';}
+ a.innerHTML=id==='whatsapp'?`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 7.001c-.003 5.45-4.437 9.878-9.885 9.878m8.413-18.297A11.815 11.815 0 0 0 12.055 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.056 24l6.305-1.654a11.882 11.882 0 0 0 5.69 1.448h.005c6.558 0 11.893-5.335 11.896-11.893a11.821 11.821 0 0 0-3.488-8.413Z"/>
+            </svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`;
+ el.addEventListener('input',atualizarContatos);
+}
+atualizarContatos();
+
 let selecionado=null, modoCadastro='consulta', geracaoCep=0, cepPendente=false;
 const camposMaiusculos=['nome','denominacao_unidade','razao_social','rua','numero','complemento','bairro','cidade','estado'];
 function maiusculas(){for(const id of camposMaiusculos)if($(id))$(id).value=$(id).value.toUpperCase();}
@@ -1108,7 +1140,7 @@ $('salvar').onclick = async () => {
       body: JSON.stringify(obj)
     });
     
-    const idSalvo = editando || res.id;
+    const idSalvo = editando || res.registro?.id || res.id;
     modoCadastro = 'consulta';
     editando = null;
 
@@ -1128,7 +1160,7 @@ $('salvar').onclick = async () => {
   } catch (err) {
     mensagem(err.message, true);
   } finally {
-    $('salvar').disabled = false;
+    atualizarCadastro();
   }
 };
 
