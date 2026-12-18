@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Unidades v0.4</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>+Células | Unidades v0.5</title><style>
     * { box-sizing: border-box; }
 
     :root {
@@ -683,7 +683,6 @@
       }
     }
 
-
     /* ===== POPUP PADRÃO +CÉLULAS ===== */
     .popup-overlay {
       position: fixed;
@@ -755,51 +754,107 @@
 
     .oculto { display: none !important; }
 
-  
 /* Adaptações exclusivas dos cadastros institucionais */
 .content .panel,.content .box{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px}.content h2{font-size:22px;margin:0 0 16px}.content h3{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:24px 0 14px}.content .grid,#campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.content input,.content select,.content textarea{display:block;width:100%;min-width:0;margin-top:6px;font-weight:normal}.content textarea{padding:12px;border:1px solid var(--line);border-radius:10px;font:15px Arial}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.muted,.content small{color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}tr[data-id]{cursor:pointer}tr[data-id]:hover{background:#eff6ff}dialog{border:0;border-radius:16px;padding:24px;max-width:470px;width:calc(100% - 32px);box-shadow:var(--shadow);color:var(--text)}dialog::backdrop{background:#0008}button:disabled{opacity:.58;cursor:not-allowed}.error{color:var(--red)}.ok{color:var(--green)}@media(max-width:900px){.layout{flex-direction:column}.sidebar{position:relative;width:100%;height:auto}.content{margin-left:0;width:100%;padding:20px}}@media(max-width:700px){.content .grid,#campos{grid-template-columns:1fr}}
-[hidden]{display:none!important} .content tr.selecionado td{background:#dbeafe} .content button:disabled{opacity:.5;cursor:not-allowed} .content .actions{align-items:center} .content .grid,#campos{gap:12px} .content .field{min-width:0} </style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Unidades v0.4</div></aside><main class="content"><div class="header"><h1>Unidades</h1><p>Cadastro administrativo v0.4 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div><section class="box"><label>Organização<select id="org"><option value="">Selecione a organização</option></select></label><div class="actions"><button class="btn-secondary" id="carregar">Buscar organizações</button><button class="btn-primary" id="consultar">Filtrar</button><button class="btn-secondary" id="limpar">Limpar</button></div><p id="status">Nenhuma consulta realizada.</p><table><thead><tr><th>ID</th><th>Unidade</th><th>Cidade</th><th>Estado</th></tr></thead><tbody id="linhas"></tbody></table></section><section class="card"><h2>Cadastro</h2><div class="acoes-topo"><button class="btn-primary" id="novo" type="button">Incluir</button><button class="btn-primary" id="editar" type="button" disabled>Editar</button><button class="btn-secondary" id="cancelar" type="button" disabled>Cancelar</button><button class="btn-success" id="salvar" type="submit" form="form" disabled>Salvar</button><button class="btn-secondary" id="limparSelecao" type="button" disabled>Limpar seleção</button></div></section><section class="box" hidden="" id="editor"><h3 id="titulo">Nova unidade</h3><form id="form"><div id="campos"></div><div class="actions"><button class="btn-secondary" id="geocodificar" type="button">Obter geolocalização</button></div><h3>Situação e responsáveis institucionais</h3><div class="grid"><label>Situação<select id="ativo"><option value="true">ATIVO</option><option value="false">INATIVO</option></select></label><label>Pastor de Governo<select id="responsavel_id"><option value="">Sem vínculo</option></select></label></div><p id="historico" class="muted"></p><h3>Logotipo</h3><input id="logoArquivo" type="file" accept="image/png,image/jpeg,image/webp"><img id="logoPreview" alt="Prévia do logotipo" style="max-width:160px;max-height:100px" hidden></form></section><p id="msg" role="status"></p></main></div><div aria-labelledby="retornoTitulo" aria-modal="true" class="popup-overlay" id="retorno" role="dialog"><div class="popup-card info" id="retornoCard"><div class="popup-cabecalho"><h3 id="retornoTitulo">Informação</h3></div><div class="popup-corpo"><p id="retornoTexto"></p><div class="popup-acoes"><button class="btn-primary" id="retornoOk" type="button">OK</button></div></div></div></div><dialog aria-labelledby="tituloAviso" aria-modal="true" id="avisoSessao"><div class="conteudo"><h2 id="tituloAviso">Sua sessão está prestes a terminar</h2><p>Por segurança, o acesso será encerrado após 15 minutos sem atividade.</p><p>Tempo restante: <span class="tempo" id="tempoRestante">05:00</span></p><div class="actions"><button class="btn-primary" id="continuarTrabalhando" type="button">Continuar trabalhando</button><button class="btn-secondary" id="encerrarAgora" type="button">Sair agora</button></div><p class="error" id="erroSessao" role="alert"></p></div></dialog><script>'use strict';const API='https://celulas-organizacoes-teste.onrender.com';const $=id=>document.getElementById(id);let token=localStorage.getItem('sessaoToken');const defs=[['nome','Nome da unidade *'],['cnpj','CNPJ'],['telefone','Telefone'],['whatsapp','WhatsApp'],['email','E-mail'],['cep','CEP'],['rua','Rua'],['numero','Número'],['complemento','Complemento'],['bairro','Bairro'],['cidade','Cidade'],['estado','Estado'],['geolocalizacao','Geolocalização'],['latitude','Latitude'],['longitude','Longitude'],['logotipo_url','URL do logotipo'],['site_url','Site'],['instagram_url','Instagram'],['facebook_url','Facebook'],['youtube_url','YouTube'],['tiktok_url','TikTok'],['whatsapp_link','Link WhatsApp'],['links_adicionais','Links adicionais (um por linha)']];let idEdit=null;for(const [id,label] of defs){const el=document.createElement('label');el.textContent=label;const inp=id==='links_adicionais'?document.createElement('textarea'):document.createElement('input');inp.id=id;inp.required=id==='nome';if(id==='email')inp.type='email';el.append(inp);$('campos').append(el)}// A sessão é validada pelo backend. A interface nunca concede acesso sozinha.
+[hidden]{display:none!important} .content tr.selecionado td{background:#dbeafe} .content button:disabled{opacity:.5;cursor:not-allowed} .content .actions{align-items:center} .content .grid,#campos{gap:12px} .content .field{min-width:0}
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.status-tag.ativo { background: #dcfce7; color: #166534; }
+.status-tag.inativo { background: #fee2e2; color: #991b1b; }
+.contato-com-atalho{display:flex;align-items:center;gap:6px;min-width:0}.contato-com-atalho input{flex:1;min-width:0}.contato-com-atalho a{flex:none}.btn-email{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#2563eb;color:white}.btn-email svg{width:18px;height:18px}.contato-com-atalho a[aria-disabled=true]{opacity:.4;pointer-events:none}
+</style><link href="/menu-modulos.css?v=0.4" rel="stylesheet"/></head><body><div class="layout"><aside class="sidebar"><h2 class="logo">+Células</h2><div class="logo-sub">Gestão de células</div><div class="menu"></div><button class="btn-sair" id="btnSair" type="button">Sair</button><div class="versao-sistema"><strong>Sistema v1.0</strong> • Unidades v0.5</div></aside><main class="content"><div class="header"><h1>Unidades</h1><p>Cadastro administrativo v0.5 • Ambiente de testes</p><p class="usuario-logado" id="usuarioLogado"></p></div>
+<section class="box"><label>Organização<select id="org"><option value="">Selecione a organização</option></select></label><div class="actions"><button class="btn-secondary" id="carregar">Buscar organizações</button><button class="btn-primary" id="filtrar">Filtrar</button><button class="btn-secondary" id="limpar">Limpar</button></div><p id="resultado">Nenhuma consulta realizada.</p><table><thead><tr><th>ID</th><th>Unidade</th><th>Cidade</th><th>Estado</th></tr></thead><tbody id="linhas"></tbody></table></section><section class="card"><h2>Cadastro</h2><div class="acoes-topo"><button class="btn-primary" id="novo" type="button">Incluir</button><button class="btn-primary" id="editar" type="button" disabled>Editar</button><button class="btn-secondary" id="cancelar" type="button" disabled>Cancelar</button><button class="btn-success" id="salvar" type="button" disabled>Salvar</button><button class="btn-secondary" id="limparSelecao" type="button" disabled>Limpar seleção</button></div></section><section class="panel" hidden="" id="editor"><h2 id="titulo">Nova unidade</h2><form id="form" novalidate><h3>Identificação institucional</h3><div class="grid" id="institucional"></div><h3>Contato</h3><div class="grid" id="contato"></div><h3>Endereço e localização</h3><div class="grid" id="endereco"></div><div class="actions"><button class="btn-secondary" id="geocodificar" type="button">Obter geolocalização</button></div><p class="muted">Confira o endereço e as coordenadas antes de salvar. A geolocalização depende de serviço externo.</p><h3>Identidade e redes sociais</h3><div class="grid" id="redes"></div><h3>Situação e responsáveis institucionais</h3><div class="grid"><label>Situação<select id="ativo"><option value="true">ATIVO</option><option value="false">INATIVO</option></select></label><label>Pastor de Governo<select id="responsavel_id"><option value="">Sem vínculo</option></select></label></div><p id="historico" class="muted"></p><h3>Logotipo</h3><input id="logoArquivo" type="file" accept="image/png,image/jpeg,image/webp"><img id="logoPreview" alt="Prévia do logotipo" style="max-width:160px;max-height:100px" hidden></form></section><p id="message" role="status"></p></main></div><div aria-labelledby="retornoTitulo" aria-modal="true" class="popup-overlay" id="retorno" role="dialog"><div class="popup-card info" id="retornoCard"><div class="popup-cabecalho"><h3 id="retornoTitulo">Informação</h3></div><div class="popup-corpo"><p id="retornoTexto"></p><div class="popup-acoes"><button class="btn-primary" id="retornoOk" type="button">OK</button></div></div></div></div><dialog aria-labelledby="tituloAviso" aria-modal="true" id="avisoSessao"><div class="conteudo"><h2 id="tituloAviso">Sua sessão está prestes a terminar</h2><p>Por segurança, o acesso será encerrado após 15 minutos sem atividade.</p><p>Tempo restante: <span class="tempo" id="tempoRestante">05:00</span></p><div class="actions"><button class="btn-primary" id="continuarTrabalhando" type="button">Continuar trabalhando</button><button class="btn-secondary" id="encerrarAgora" type="button">Sair agora</button></div><p class="error" id="erroSessao" role="alert"></p></div></dialog>
+<script>
+'use strict';
+const API='https://celulas-organizacoes-teste.onrender.com';
+let token=localStorage.getItem('sessaoToken');
+
+const grupos={
+  institucional:[['nome','Nome da unidade *'],['cnpj','CNPJ']],
+  contato:[['telefone','Telefone *'],['whatsapp','WhatsApp'],['email','E-mail *']],
+  endereco:[['cep','CEP *'],['rua','Rua *'],['numero','Número *'],['complemento','Complemento'],['bairro','Bairro *'],['cidade','Cidade *'],['estado','Estado *'],['geolocalizacao','Geolocalização *'],['latitude','Latitude'],['longitude','Longitude']],
+  redes:[['logotipo_url','URL do logotipo'],['site_url','Site'],['instagram_url','Instagram'],['facebook_url','Facebook'],['youtube_url','YouTube'],['tiktok_url','TikTok'],['whatsapp_link','Link WhatsApp'],['links_adicionais','Links adicionais (um URL por linha)']]
+};
+
+let editando=null;const $=id=>document.getElementById(id);
+for(const [grupo,campos] of Object.entries(grupos)){
+  for(const [id,rotulo] of campos){
+    const label=document.createElement('label');
+    label.className='field';
+    label.textContent=rotulo;
+    const input=id==='links_adicionais'?document.createElement('textarea'):document.createElement('input');
+    input.id=id;
+    input.name=id;
+    input.autocomplete='off';
+    if(id==='email')input.type='email';
+    if(id==='links_adicionais')input.rows=3;
+    label.append(input);
+    $(grupo).append(label);
+  }
+}
+
+function mensagem(t,erro=false){
+  $('message').textContent=t;
+  $('message').className=erro?'error':'ok';
+  if(t){
+    $('retornoTitulo').textContent=erro?'Atenção':'Informação';
+    $('retornoTexto').textContent=t;
+    $('retornoCard').className='popup-card '+(t.startsWith('Cadastro salvo')?'sucesso':(erro?'erro':'info'));
+    $('retorno').classList.add('ativo');
+  }
+}
+
 const LIMITE_INATIVIDADE=15*60*1000,AVISO_APOS=10*60*1000;
 let ultimaAtividade=Date.now(),ultimoPing=Date.now(),pingPendente=false,sessaoEncerrada=false;
+
 function encerrarSessao(){
- if(sessaoEncerrada)return;
- sessaoEncerrada=true;token=null;for(const chave of ['sessaoToken','logado','usuario','nomeUsuario','nivelUsuario','usuarioId','celulaUsuario'])localStorage.removeItem(chave);
- $('avisoSessao').close();window.location.replace('login.html');
+  if(sessaoEncerrada)return;
+  sessaoEncerrada=true;token=null;
+  for(const chave of ['sessaoToken','logado','usuario','nomeUsuario','nivelUsuario','usuarioId','celulaUsuario'])localStorage.removeItem(chave);
+  $('avisoSessao').close();window.location.replace('login.html');
 }
+
 async function continuarSessao(){
- if(sessaoEncerrada||pingPendente||!token)return false;
- if(Date.now()-ultimaAtividade>=LIMITE_INATIVIDADE){encerrarSessao();return false;}
- pingPendente=true;
- try{
-  const r=await fetch(API+'/sessao/continuar',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
-  if(r.status===401){encerrarSessao();return false;}
-  if(!r.ok)throw Error('Não foi possível confirmar sua sessão.');
-  if(sessaoEncerrada)return false;
-  ultimoPing=Date.now();ultimaAtividade=Date.now();
-  $('erroSessao').textContent='';$('avisoSessao').close();return true;
- }catch(e){$('erroSessao').textContent='Não foi possível renovar o acesso. Verifique a conexão e tente novamente.';return false;}
- finally{pingPendente=false;$('continuarTrabalhando').disabled=false;}
+  if(sessaoEncerrada||pingPendente||!token)return false;
+  if(Date.now()-ultimaAtividade>=LIMITE_INATIVIDADE){encerrarSessao();return false;}
+  pingPendente=true;
+  try{
+    const r=await fetch(API+'/sessao/continuar',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    if(r.status===401){encerrarSessao();return false;}
+    if(!r.ok)throw Error('Não foi possível confirmar sua sessão.');
+    if(sessaoEncerrada)return false;
+    ultimoPing=Date.now();ultimaAtividade=Date.now();
+    $('erroSessao').textContent='';$('avisoSessao').close();return true;
+  }catch(e){$('erroSessao').textContent='Não foi possível renovar o acesso. Verifique a conexão e tente novamente.';return false;}
+  finally{pingPendente=false;$('continuarTrabalhando').disabled=false;}
 }
+
 function registrarAtividade(){
- if(sessaoEncerrada||!token||document.hidden||$('avisoSessao').open)return;
- const agora=Date.now();
- // Após uma pausa longa, não se presume sessão válida: confirmar no servidor.
- if(agora-ultimaAtividade>=LIMITE_INATIVIDADE){encerrarSessao();return;}
- if(agora-ultimaAtividade>=AVISO_APOS){mostrarAviso();verificarInatividade();return;}
- ultimaAtividade=agora;
- // Apenas atividade humana recente provoca renovação, com limite de frequência.
- if(agora-ultimoPing>=45000)continuarSessao();
+  if(sessaoEncerrada||!token||document.hidden||$('avisoSessao').open)return;
+  const agora=Date.now();
+  if(agora-ultimaAtividade>=LIMITE_INATIVIDADE){encerrarSessao();return;}
+  if(agora-ultimaAtividade>=AVISO_APOS){mostrarAviso();verificarInatividade();return;}
+  ultimaAtividade=agora;
+  if(agora-ultimoPing>=45000)continuarSessao();
 }
+
 function mostrarAviso(){if(!sessaoEncerrada&&!$('avisoSessao').open)$('avisoSessao').showModal();}
 function verificarInatividade(){
- if(sessaoEncerrada||!token)return;
- const restante=LIMITE_INATIVIDADE-(Date.now()-ultimaAtividade);
- if(restante<=0){encerrarSessao();return;}
- if(restante<=LIMITE_INATIVIDADE-AVISO_APOS){
-  mostrarAviso();const s=Math.ceil(restante/1000);
-  $('tempoRestante').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
- }
+  if(sessaoEncerrada||!token)return;
+  const restante=LIMITE_INATIVIDADE-(Date.now()-ultimaAtividade);
+  if(restante<=0){encerrarSessao();return;}
+  if(restante<=LIMITE_INATIVIDADE-AVISO_APOS){
+    mostrarAviso();const s=Math.ceil(restante/1000);
+    $('tempoRestante').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  }
 }
+
 for(const evento of ['pointerdown','keydown','input','touchstart'])document.addEventListener(evento,registrarAtividade,{passive:true});
 $('avisoSessao').addEventListener('cancel',e=>e.preventDefault());
 $('continuarTrabalhando').onclick=async()=>{$('continuarTrabalhando').disabled=true;await continuarSessao();};
@@ -808,32 +863,327 @@ setInterval(verificarInatividade,1000);
 window.addEventListener('focus',verificarInatividade);
 window.addEventListener('pageshow',verificarInatividade);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)verificarInatividade();});
-function entrar(){encerrarSessao()}async function api(rota,opt={}){if(!token){encerrarSessao();throw Error('Sessão encerrada')}const r=await fetch(API+rota,{...opt,headers:{Authorization:'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});if(r.status===401){entrar();throw Error('Sessão encerrada')}const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.erro||'Não foi possível concluir a operação');ultimoPing=Date.now();return d}function msg(t,erro=false){$('msg').textContent=t;if(t){$('retornoTitulo').textContent=erro?'Atenção':'Informação';$('retornoTexto').textContent=t;$('retornoCard').className='popup-card '+(t.startsWith('Cadastro salvo')?'sucesso':(typeof erro!=='undefined'&&erro?'erro':'info'));$('retorno').classList.add('ativo');}}function abrir(o={}){idEdit=o.id||null;for(const [id] of defs)$(id).value=id==='links_adicionais'?(Array.isArray(o[id])?o[id].join('\n'):''):(o[id]??'');$('titulo').textContent=idEdit?'Editar unidade #'+idEdit:'Nova unidade';$('editor').hidden=false;carregarInstitucional(o||{})}async function orgs(){try{$('org').replaceChildren(new Option('Selecione a organização',''));const d=await api('/admin/organizacoes');for(const o of d.registros||[]){const el=document.createElement('option');el.value=o.id;el.textContent=o.nome;$('org').append(el)}}catch(e){msg(e.message,true)}}$('consultar').onclick=async()=>{const org=$('org').value;if(!org)return msg('Selecione uma organização.');try{msg('');const d=await api('/admin/organizacoes/'+org+'/unidades');$('linhas').replaceChildren();for(const o of d.registros){const tr=document.createElement('tr');tr.dataset.id=o.id;for(const v of [o.id,o.nome,o.cidade,o.estado]){const td=document.createElement('td');td.textContent=v??'';tr.append(td)}tr.onclick=()=>selecionar(o,tr);$('linhas').append(tr)}$('status').textContent=d.total+' unidade(s) encontrada(s).';if(!d.total)msg('Nenhum registro encontrado.')}catch(e){msg(e.message,true)}};$('novo').onclick=()=>{$('org').value?abrir():msg('Selecione uma organização.')};$('limpar').onclick=()=>{$('org').replaceChildren(new Option('Selecione a organização',''));$('linhas').replaceChildren();$('status').textContent='Nenhuma consulta realizada.';$('editor').hidden=true;msg('')};$('cancelar').onclick=()=>{$('editor').hidden=true;idEdit=null};$('form').onsubmit=async e=>{e.preventDefault();const org=$('org').value;if(!org)return msg('Selecione uma organização.');const obj={};for(const [id] of defs)obj[id]=id==='links_adicionais'?$(id).value.split('\n').map(x=>x.trim()).filter(Boolean):$(id).value.trim();obj.ativo=$('ativo').value==='true';if(!$('responsavel_id').disabled)obj.responsavel_id=$('responsavel_id').value;try{$('salvar').disabled=true;await api('/admin/organizacoes/'+org+'/unidades'+(idEdit?'/'+idEdit:''),{method:idEdit?'PUT':'POST',body:JSON.stringify(obj)});$('editor').hidden=true;idEdit=null;msg('Cadastro salvo. Clique em Consultar unidades para atualizar.')}catch(e){msg(e.message,true)}finally{$('salvar').disabled=false}};$('carregar').onclick=orgs;if(!token)encerrarSessao();</script><script src="/menu-modulos.js?v=0.4"></script><script>document.getElementById("usuarioLogado").textContent="Usuário: "+(localStorage.getItem("nomeUsuario")||localStorage.getItem("usuario")||"");document.getElementById("btnSair").addEventListener("click",async()=>{try{await fetch(API+"/logout",{method:"POST",headers:{Authorization:"Bearer "+token}})}finally{encerrarSessao()}});</script><script>for(const id of ['nome','denominacao_unidade','razao_social','nome_fantasia','rua','bairro','cidade','estado','complemento','numero','filtro']){const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{const a=el.selectionStart,b=el.selectionEnd;el.value=el.value.toUpperCase();el.setSelectionRange(a,b);});}</script><script>document.getElementById('retornoOk').onclick=()=>document.getElementById('retorno').classList.remove('ativo');</script><script>
-async function carregarInstitucional(o){ $('ativo').value=String(o.ativo!==false);$('logoArquivo').value='';previewLogo();const sel=$('responsavel_id');sel.replaceChildren(new Option('Sem vínculo',''));sel.disabled=true;$('historico').textContent='Salve a organização e vincule membros antes de selecionar responsáveis.';const org=$('org').value;if(!org)return;try{const d=await api('/admin/institucional/'+org+'/responsaveis'+(o.id?'?unidade='+o.id:''));if($('editor').hidden||idEdit !== (o.id||null))return;for(const m of d.membros)sel.add(new Option(m.nome,m.id));const funcao='PASTOR DE GOVERNO';const hist=d.historico.filter(x=>x.funcao===funcao);const atual=hist.find(x=>x.ativo);if(atual)sel.value=atual.membro_id;sel.disabled=modoCadastro==='consulta';$('historico').textContent=hist.map(x=>x.nome+' | '+String(x.inicio_em).slice(0,10)+' | '+(x.ativo?'ATIVO':String(x.fim_em).slice(0,10))).join(' • ')||'Sem histórico.';}catch(e){$('historico').textContent=e.message;}}
-function previewLogo(){const v=$('logotipo_url').value;const img=$('logoPreview');img.hidden=!/^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(v);if(!img.hidden)img.src=v;else img.removeAttribute('src');}
-$('logotipo_url').addEventListener('change',previewLogo);$('logoArquivo').onchange=()=>{const f=$('logoArquivo').files[0];if(!f)return;if(f.size>250000||!['image/png','image/jpeg','image/webp'].includes(f.type))return msg('Use PNG, JPEG ou WEBP de até 250 KB.',true);const r=new FileReader();r.onload=()=>{$('logotipo_url').value=r.result;previewLogo();};r.readAsDataURL(f);};
-for(const [id,max,fmt] of [['cep',8,v=>v.replace(/^(\d{5})(\d)/,'$1-$2')],['cnpj',14,v=>v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,4})$/,'$1/$2').replace(/(\d{4})(\d{2})$/,'$1-$2')],...['telefone','whatsapp'].map(id=>[id,11,v=>v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')])]){const el=$(id);el.inputMode='numeric';el.addEventListener('input',()=>el.value=fmt(el.value.replace(/\D/g,'').slice(0,max)));}
-for(const id of ['nome','razao_social','nome_fantasia','rua','email','logotipo_url','links_adicionais'])if($(id))$(id).parentElement.style.gridColumn='span 2';
-for(const id of ['cep','numero','estado','latitude','longitude','cnpj','telefone','whatsapp'])if($(id))$(id).style.maxWidth='220px';
-</script><script>
-let selecionado=null, modoCadastro='consulta', geracaoCep=0, cepPendente=false;
-const camposMaiusculos=['nome','denominacao_unidade','razao_social','nome_fantasia','rua','numero','complemento','bairro','cidade','estado'];
-function maiusculas(){for(const id of camposMaiusculos)if($(id))$(id).value=$(id).value.toUpperCase();}
-function atualizarCadastro(){const livre=modoCadastro!=='consulta';for(const el of $('form').querySelectorAll('input,select,textarea,button')){if(el.id==='responsavel_id'){if(!livre)el.disabled=true;continue;}el.disabled=!livre;}
-$('novo').disabled=livre;$('editar').disabled=livre||!selecionado;$('cancelar').disabled=!livre;$('salvar').disabled=!livre||cepPendente;$('limparSelecao').disabled=livre||!selecionado;
-for(const id of ['filtrar','consultar','limpar','carregar','org','filtro'])if($(id))$(id).disabled=livre;
+
+async function requisicao(rota,opcoes={}){
+  if(!token){encerrarSessao();throw Error('Sessão não encontrada. Faça login novamente.');}
+  let r;try{r=await fetch(API+rota,{...opcoes,headers:{Authorization:'Bearer '+token,...(opcoes.body?{'Content-Type':'application/json'}:{})}});}catch{throw Error('Não foi possível comunicar com o servidor. Confira a conexão e tente novamente.');}
+  let data;try{data=await r.json()}catch{throw Error('Resposta inválida do servidor.');}
+  if(r.status===401){encerrarSessao();throw Error('Sessão expirada. Faça login novamente.');}
+  if(!r.ok)throw Error(data.erro||'Falha na operação.');
+  ultimoPing=Date.now();return data;
 }
-function selecionar(o,tr){if(modoCadastro!=='consulta')return;selecionado=o;for(const r of $('linhas').rows)r.classList.toggle('selecionado',r===tr);abrir(o);maiusculas();$('titulo').textContent='Consultar cadastro #'+o.id;atualizarCadastro();}
-function limparSelecao(){geracaoCep++;cepPendente=false;selecionado=null;modoCadastro='consulta';$('editor').hidden=true;for(const r of $('linhas').rows)r.classList.remove('selecionado');atualizarCadastro();}
-const incluirOriginal=$('novo').onclick, cancelarOriginal=$('cancelar').onclick, salvarOriginal=$('form').onsubmit;
-$('novo').onclick=()=>{if($('org')&&!$('org').value)return msg('Selecione uma organização.',true);modoCadastro='inclusao';incluirOriginal();atualizarCadastro();};
+
+function limpar(){ $('org').value='';$('linhas').replaceChildren();$('resultado').textContent='Nenhuma consulta realizada.';$('editor').hidden=true;editando=null;mensagem('');}
+function preencher(o={}){for(const campos of Object.values(grupos))for(const [id] of campos){$(id).value=id==='links_adicionais'?(Array.isArray(o[id])?o[id].join('\n'):''):(o[id]??'');}}
+function abrir(o){editando=o?.id??null;preencher(o);atualizarContatos();$('titulo').textContent=editando?'Editar unidade #'+editando:'Nova unidade';$('editor').hidden=false;carregarInstitucional(o||{});$('editor').scrollIntoView({behavior:'smooth'});mensagem('');}
+
+$('filtrar').onclick=async(opcoes={})=>{
+  const silencioso=opcoes.silencioso===true;
+  try{
+    $('filtrar').disabled=true;mensagem('');
+    const org=$('org').value;if(!org){if(silencioso)throw Error('Selecione uma organização.');mensagem('Selecione uma organização.',true);return;}
+    const d=await requisicao('/admin/organizacoes/'+org+'/unidades');
+    $('linhas').replaceChildren();
+    for(const o of d.registros){
+      const tr=document.createElement('tr');tr.dataset.id=o.id;
+      for(const valor of [o.id,o.nome,o.cidade,o.estado]){
+        const td=document.createElement('td');td.textContent=valor??'';tr.append(td);
+      }
+      tr.onclick=()=>selecionar(o,tr);
+      $('linhas').append(tr);
+    }
+    if(!d.total&&!silencioso)mensagem('Nenhum registro encontrado.');
+    $('resultado').textContent=d.total?d.total+' registro(s). Selecione um registro para consultar.':'Nenhum registro encontrado.';
+  }catch(e){if(silencioso)throw e;mensagem(e.message,true)}finally{$('filtrar').disabled=gravando}
+};
+
+$('limpar').onclick=limpar;
+$('carregar').onclick=async()=>{try{const d=await requisicao('/admin/organizacoes');const sel=$('org');sel.replaceChildren(new Option('Selecione a organização',''));for(const o of d.registros||[])sel.add(new Option(o.nome,o.id));$('linhas').replaceChildren();$('resultado').textContent='Nenhuma consulta realizada.';}catch(e){mensagem(e.message,true);}};
+
+$('geocodificar').onclick=async()=>{
+  const seq=geracaoCep;
+  try{
+    const d=await requisicao('/geolocalizacao',{method:'POST',body:JSON.stringify(Object.fromEntries(['cep','rua','numero','bairro','cidade','estado'].map(id=>[id,$(id).value])))});
+    if(seq!==geracaoCep||modoCadastro==='consulta'||gravando)return;
+    $('geolocalizacao').value=d.geolocalizacao;
+    const partes=d.geolocalizacao.split(',').map(s=>s.trim());
+    $('latitude').value=partes[0];$('longitude').value=partes[1];
+    mensagem('Localização encontrada. Confira as coordenadas.');
+  }catch(e){mensagem(e.message,true)}
+};
+
+function telefoneInstitucionalValido(v){
+  const texto=String(v??'').trim();
+  if(!/^[\d() .-]+$/.test(texto))return false;
+  const n=texto.replace(/\D/g,'');
+  return /^[1-9][1-9](?:[2-5]\d{7}|9\d{8})$/.test(n);
+}
+function emailInstitucionalValido(v){return /^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(String(v??'').trim());}
+function formatarTelefoneInstitucional(v){const n=String(v).replace(/\D/g,'');return n.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2');}
+function cnpjValido(v){if(!v)return true;const n=v.replace(/\D/g,'');if(n.length!==14||/^(\d)\1+$/.test(n))return false;for(const k of [12,13]){let soma=0;for(let i=0;i<k;i++)soma+=Number(n[i])*(2+(k-1-i)%8);if(Number(n[k])!==(soma%11<2?0:11-soma%11))return false;}return true;}
+function validarFormulario(){
+  const obrigatorios = [
+    ['nome', 'Nome da unidade'],
+    ['telefone', 'Telefone'],
+    ['email', 'E-mail'],
+    ['cep', 'CEP'],
+    ['rua', 'Rua'],
+    ['numero', 'Número'],
+    ['bairro', 'Bairro'],
+    ['cidade', 'Cidade'],
+    ['estado', 'Estado'],
+    ['geolocalizacao', 'Geolocalização']
+  ];
+
+  for(const [id, titulo] of obrigatorios){
+    const el = $(id);
+    if(!el || !el.value.trim()){
+      mensagem(`O campo "${titulo}" é obrigatório. Preencha para continuar.`, true);
+      el.focus();
+      return false;
+    }
+  }
+
+  const telDigits = $('telefone').value.replace(/\D/g, '');
+  if (!telefoneInstitucionalValido($('telefone').value)) {
+    mensagem('O Telefone deve conter 10 dígitos (DDD + Fixo) ou 11 dígitos (DDD + Celular).', true);
+    $('telefone').focus();
+    return false;
+  }
+
+  const whatsDigits = $('whatsapp').value.replace(/\D/g, '');
+  if ($('whatsapp').value.trim() && !telefoneInstitucionalValido($('whatsapp').value)) {
+    mensagem('O WhatsApp deve conter 10 ou 11 dígitos.', true);
+    $('whatsapp').focus();
+    return false;
+  }
+
+  const email = $('email').value.trim();
+  if(!emailInstitucionalValido(email)){
+    mensagem('Informe um endereço de E-mail válido.', true);
+    $('email').focus();
+    return false;
+  }
+
+  if(($('cnpj').value.trim()&&!/^[\d.\/-]+$/.test($('cnpj').value.trim()))||!cnpjValido($('cnpj').value.trim())){mensagem('CNPJ inválido. Confira os dígitos informados.',true);$('cnpj').focus();return false;}
+  if(!/^\d{5}-?\d{3}$/.test($('cep').value.trim())){mensagem('CEP inválido. Informe 8 dígitos.',true);$('cep').focus();return false;}
+  return true;
+}
+
+if(!token)encerrarSessao();
+</script>
+
+<script src="/menu-modulos.js?v=0.4"></script>
+<script>
+document.getElementById("usuarioLogado").textContent="Usuário: "+(localStorage.getItem("nomeUsuario")||localStorage.getItem("usuario")||"");
+document.getElementById("btnSair").addEventListener("click",async()=>{try{await fetch(API+"/logout",{method:"POST",headers:{Authorization:"Bearer "+token}})}finally{encerrarSessao()}});
+</script>
+
+<script>
+for(const id of ['nome','denominacao_unidade','razao_social','rua','bairro','cidade','estado','complemento','numero','filtro']){
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('input',()=>{const a=el.selectionStart,b=el.selectionEnd;el.value=el.value.toUpperCase();el.setSelectionRange(a,b);});
+}
+</script>
+
+<script>
+document.getElementById('retornoOk').onclick=()=>document.getElementById('retorno').classList.remove('ativo');
+</script>
+
+<script>
+async function carregarInstitucional(o){
+  $('ativo').value=String(o.ativo!==false);
+  $('logoArquivo').value='';previewLogo();
+  const sel=$('responsavel_id');
+  sel.replaceChildren(new Option('Sem vínculo',''));
+  sel.disabled=true;
+  $('historico').textContent='Salve a unidade antes de selecionar o Pastor de Governo.';
+  const org=$('org').value;if(!org||!o.id)return;
+  try{
+    const d=await requisicao('/admin/institucional/'+org+'/responsaveis'+('?unidade='+o.id));
+    if($('editor').hidden||editando !== (o.id||null))return;
+    for(const m of d.membros)sel.add(new Option(m.nome,m.id));
+    const funcao='PASTOR DE GOVERNO';
+    const hist=d.historico.filter(x=>x.funcao===funcao);
+    const atual=hist.find(x=>x.ativo);
+    if(atual)sel.value=atual.membro_id;
+    sel.disabled=modoCadastro==='consulta'||gravando;
+    $('historico').textContent=hist.map(x=>x.nome+' | '+String(x.inicio_em).slice(0,10)+' | '+(x.ativo?'ATIVO':String(x.fim_em).slice(0,10))).join(' • ')||'Sem histórico.';
+  }catch(e){$('historico').textContent=e.message;}
+}
+
+function previewLogo(){
+  const v=$('logotipo_url').value;
+  const img=$('logoPreview');
+  img.hidden=!/^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(v);
+  if(!img.hidden)img.src=v;else img.removeAttribute('src');
+}
+
+$('logotipo_url').addEventListener('change',previewLogo);
+$('logoArquivo').onchange=()=>{
+  const f=$('logoArquivo').files[0];if(!f)return;
+  if(f.size>250000||!['image/png','image/jpeg','image/webp'].includes(f.type))return mensagem('Use PNG, JPEG ou WEBP de até 250 KB.',true);
+  const r=new FileReader();r.onload=()=>{$('logotipo_url').value=r.result;previewLogo();};r.readAsDataURL(f);
+};
+
+for(const [id,max,fmt] of [['cep',8,v=>v.replace(/^(\d{5})(\d)/,'$1-$2')],['cnpj',14,v=>v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2}\.\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,4})$/,'$1/$2').replace(/(\d{4})(\d{2})$/,'$1-$2')],...['telefone','whatsapp'].map(id=>[id,Infinity,v=>formatarTelefoneInstitucional(v)])]){
+  const el=$(id);if(el){el.inputMode='numeric';el.addEventListener('input',()=>el.value=(['telefone','whatsapp'].includes(id)&&/[^\d() .-]/.test(el.value))?el.value:fmt(el.value.replace(/\D/g,'').slice(0,max)));}
+}
+
+for(const id of ['nome','razao_social','rua','email','logotipo_url','links_adicionais'])if($(id))$(id).parentElement.style.gridColumn='span 2';
+for(const id of ['cep','numero','estado','latitude','longitude','cnpj','telefone','whatsapp'])if($(id))$(id).style.maxWidth='220px';
+</script>
+
+<script>
+
+function atualizarContatos(){
+ for(const id of ['whatsapp','email']){
+  const a=$('atalho_'+id);if(!a)continue;
+  const v=$(id).value.trim();const ok=id==='whatsapp'?telefoneInstitucionalValido(v):emailInstitucionalValido(v);
+  if(ok){a.href=id==='whatsapp'?'https://wa.me/55'+v.replace(/\D/g,''):'mailto:'+encodeURIComponent(v).replace(/%40/g,'@');a.removeAttribute('aria-disabled');a.tabIndex=0;}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
+ }
+}
+for(const id of ['whatsapp','email']){
+ const el=$(id),wrap=document.createElement('span'),a=document.createElement('a');
+ wrap.className='contato-com-atalho';el.parentNode.insertBefore(wrap,el);wrap.append(el,a);
+ a.id='atalho_'+id;a.className=id==='whatsapp'?'btn-whatsapp':'btn-email';a.title=a.ariaLabel=id==='whatsapp'?'Abrir WhatsApp':'Abrir e-mail';
+ if(id==='whatsapp'){a.target='_blank';a.rel='noopener noreferrer';}
+ a.innerHTML=id==='whatsapp'?`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 7.001c-.003 5.45-4.437 9.878-9.885 9.878m8.413-18.297A11.815 11.815 0 0 0 12.055 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.056 24l6.305-1.654a11.882 11.882 0 0 0 5.69 1.448h.005c6.558 0 11.893-5.335 11.896-11.893a11.821 11.821 0 0 0-3.488-8.413Z"/>
+            </svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`;
+ el.addEventListener('input',atualizarContatos);
+}
+atualizarContatos();
+
+let selecionado=null, modoCadastro='consulta', geracaoCep=0, cepPendente=false, gravando=false;
+const camposMaiusculos=['nome','denominacao_unidade','razao_social','rua','numero','complemento','bairro','cidade','estado'];
+function maiusculas(){for(const id of camposMaiusculos)if($(id))$(id).value=$(id).value.toUpperCase();}
+
+function atualizarCadastro(){
+  const livre=modoCadastro!=='consulta';
+  for(const el of $('form').querySelectorAll('input,select,textarea,button')){
+    if(el.id==='responsavel_id'){if(!livre||gravando)el.disabled=true;continue;}
+    el.disabled=!livre||gravando;
+  }
+  $('novo').disabled=livre||gravando;
+  $('editar').disabled=livre||!selecionado||gravando;
+  $('cancelar').disabled=!livre||gravando;
+  $('salvar').disabled=!livre||cepPendente||gravando;
+  $('limparSelecao').disabled=livre||!selecionado||gravando;
+  for(const id of ['filtrar','limpar','carregar','org','filtro'])if($(id))$(id).disabled=livre||gravando;
+}
+
+function selecionar(o,tr){
+  if(modoCadastro!=='consulta')return;
+  selecionado=o;
+  for(const r of $('linhas').rows)r.classList.toggle('selecionado',r===tr);
+  abrir(o);maiusculas();
+  $('titulo').textContent='Consultar cadastro #'+o.id;
+  atualizarCadastro();
+}
+
+function limparSelecao(){
+  geracaoCep++;cepPendente=false;selecionado=null;modoCadastro='consulta';
+  $('editor').hidden=true;
+  for(const r of $('linhas').rows)r.classList.remove('selecionado');
+  atualizarCadastro();
+}
+
+$('novo').onclick=()=>{
+  if($('org')&&!$('org').value)return mensagem('Selecione uma organização.',true);
+  modoCadastro='inclusao';
+  abrir({});
+  atualizarCadastro();
+};
+
 $('editar').onclick=()=>{if(!selecionado)return;modoCadastro='edicao';abrir(selecionado);maiusculas();atualizarCadastro();};
-$('cancelar').onclick=()=>{geracaoCep++;cepPendente=false;cancelarOriginal();modoCadastro='consulta';if(selecionado){abrir(selecionado);maiusculas();$('titulo').textContent='Consultar cadastro #'+selecionado.id;}atualizarCadastro();};
+$('cancelar').onclick=()=>{
+  geracaoCep++;cepPendente=false;
+  modoCadastro='consulta';
+  if(selecionado){abrir(selecionado);maiusculas();$('titulo').textContent='Consultar cadastro #'+selecionado.id;}
+  else $('editor').hidden=true;
+  atualizarCadastro();
+};
+
 $('limparSelecao').onclick=limparSelecao;
-for(const id of ['consultar','limpar','carregar'])if($(id)){const anterior=$(id).onclick;$(id).onclick=async()=>{limparSelecao();await anterior();atualizarCadastro();};}
-if($('org'))$('org').addEventListener('change',()=>{limparSelecao();$('linhas').replaceChildren();$('status').textContent='Nenhuma consulta realizada.';});
-$('form').onsubmit=async e=>{e.preventDefault();if(modoCadastro==='consulta'||cepPendente)return;maiusculas();await salvarOriginal(e);if($('editor').hidden){limparSelecao();}else atualizarCadastro();};
-$('cep').addEventListener('input',async()=>{if(modoCadastro==='consulta')return;const seq=++geracaoCep;const cep=$('cep').value.replace(/\D/g,'');for(const id of ['geolocalizacao','latitude','longitude'])if($(id))$(id).value='';cepPendente=cep.length===8;atualizarCadastro();if(!cepPendente)return;try{const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');if(!r.ok)throw Error();const d=await r.json();if(seq!==geracaoCep)return;if(d.erro)throw Error();for(const [a,b] of [['rua','logradouro'],['bairro','bairro'],['cidade','localidade'],['estado','uf']])$(a).value=String(d[b]||'').toUpperCase();}catch(e){if(seq===geracaoCep)msg('CEP não localizado ou serviço indisponível. Confira o CEP ou preencha o endereço manualmente.',true);}finally{if(seq===geracaoCep){cepPendente=false;atualizarCadastro();}}});
-$('geocodificar').onclick=async()=>{try{const seq=geracaoCep;const d=await api('/geolocalizacao',{method:'POST',body:JSON.stringify(Object.fromEntries(['cep','rua','numero','bairro','cidade','estado'].map(id=>[id,$(id).value])))});if(seq!==geracaoCep||modoCadastro==='consulta')return;$('geolocalizacao').value=d.geolocalizacao;const partes=d.geolocalizacao.split(',').map(s=>s.trim());$('latitude').value=partes[0];$('longitude').value=partes[1];msg('Localização encontrada. Confira as coordenadas.');}catch(e){msg(e.message,true);}};
+
+for(const id of ['filtrar','limpar','carregar'])if($(id)){
+  const anterior=$(id).onclick;
+  $(id).onclick=async(opcoes)=>{limparSelecao();if(anterior)await anterior(opcoes);atualizarCadastro();};
+}
+
+if($('org'))$('org').addEventListener('change',()=>{limparSelecao();$('linhas').replaceChildren();$('resultado').textContent='Nenhuma consulta realizada.';});
+
+$('salvar').onclick = async () => {
+  if (modoCadastro === 'consulta' || cepPendente || gravando) return;
+  maiusculas();
+  if (!validarFormulario()) return;
+
+  const obj = {};
+  for (const campos of Object.values(grupos))
+    for (const [id] of campos)
+      obj[id] = id === 'links_adicionais' ? $(id).value.split('\n').map(x => x.trim()).filter(Boolean) : $(id).value.trim();
+  
+  obj.ativo = $('ativo').value === 'true';
+  const responsavelHabilitado=!$('responsavel_id').disabled;
+  if (responsavelHabilitado) obj.responsavel_id = $('responsavel_id').value;
+  
+  try {
+    gravando = true;
+    atualizarCadastro();
+    const res = await requisicao('/admin/organizacoes/'+$('org').value+'/unidades' + (editando ? '/' + editando : ''), {
+      method: editando ? 'PUT' : 'POST',
+      body: JSON.stringify(obj)
+    });
+    
+    const idSalvo = editando || res.registro?.id || res.id;
+    modoCadastro = 'consulta';
+    editando = null;
+
+    mensagem('Cadastro salvo com sucesso.');
+    // A confirmação não depende da consulta posterior.
+    try {
+      await $('filtrar').onclick({silencioso:true});
+      const regSalvo = Array.from($('linhas').rows).find(r => r.dataset.id == idSalvo);
+      if (regSalvo) regSalvo.click();
+      else limparSelecao();
+    } catch (consultaErro) {
+      limparSelecao();
+      $('resultado').textContent='Cadastro salvo. Não foi possível atualizar a lista. Clique em Filtrar.';
+    }
+
+  } catch (err) {
+    mensagem(err.message, true);
+  } finally {
+    gravando = false;
+    if(modoCadastro!=='consulta'&&responsavelHabilitado)$('responsavel_id').disabled=false;
+    atualizarCadastro();
+  }
+};
+
+$('cep').addEventListener('input',async()=>{
+  if(modoCadastro==='consulta'||gravando)return;
+  const seq=++geracaoCep;
+  const cep=$('cep').value.replace(/\D/g,'');
+  for(const id of ['geolocalizacao','latitude','longitude'])if($(id))$(id).value='';
+  cepPendente=cep.length===8;
+  atualizarCadastro();
+  if(!cepPendente)return;
+  try{
+    const r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+    if(!r.ok)throw Error();
+    const d=await r.json();
+    if(seq!==geracaoCep)return;
+    if(d.erro)throw Error();
+    for(const [a,b] of [['rua','logradouro'],['bairro','bairro'],['cidade','localidade'],['estado','uf']])$(a).value=String(d[b]||'').toUpperCase();
+  }catch(e){
+    if(seq===geracaoCep)mensagem('CEP não localizado ou serviço indisponível. Confira o CEP ou preencha o endereço manualmente.',true);
+  }finally{
+    if(seq===geracaoCep){cepPendente=false;atualizarCadastro();}
+  }
+});
+
+$('form').addEventListener('submit',e=>{e.preventDefault();$('salvar').click();});
 atualizarCadastro();
 </script></body></html>
